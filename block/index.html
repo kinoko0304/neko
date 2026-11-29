@@ -161,6 +161,12 @@ button{font-family:inherit; color:inherit}
   *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition:none !important}
 }
 </style>
+<script>
+{const list=[],AC=window.AudioContext||window.webkitAudioContext;
+if(AC){const W=function(...a){const c=new AC(...a);list.push(c);return c;};W.prototype=AC.prototype;window.AudioContext=W;if(window.webkitAudioContext)window.webkitAudioContext=W;}
+const unlock=()=>list.forEach(c=>{if(c.state!=='running'){c.resume().catch(()=>{});try{const s=c.createBufferSource();s.buffer=c.createBuffer(1,1,22050);s.connect(c.destination);s.start(0);}catch(e){}}});
+['touchend','click','keydown'].forEach(t=>document.addEventListener(t,unlock,true));}
+</script>
 </head>
 <body>
 <div class="app" id="app">
@@ -199,6 +205,7 @@ button{font-family:inherit; color:inherit}
     <div class="menu">
       <button class="btn primary" id="btnPlay">あそぶ</button>
       <button class="btn" id="btnTitleSettings">せってい</button>
+      <a class="btn" href="../" style="display:flex;align-items:center;justify-content:center;text-decoration:none">メニューへもどる</a>
       <div class="bestline" id="titleBest">ベストスコア　0</div>
     </div>
   </section>

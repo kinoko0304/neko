@@ -137,6 +137,12 @@ button{font-family:inherit;color:inherit}
 .divider{border-top:2px dashed var(--stitch)}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
+<script>
+{const list=[],AC=window.AudioContext||window.webkitAudioContext;
+if(AC){const W=function(...a){const c=new AC(...a);list.push(c);return c;};W.prototype=AC.prototype;window.AudioContext=W;if(window.webkitAudioContext)window.webkitAudioContext=W;}
+const unlock=()=>list.forEach(c=>{if(c.state!=='running'){c.resume().catch(()=>{});try{const s=c.createBufferSource();s.buffer=c.createBuffer(1,1,22050);s.connect(c.destination);s.start(0);}catch(e){}}});
+['touchend','click','keydown'].forEach(t=>document.addEventListener(t,unlock,true));}
+</script>
 </head>
 <body>
 <div class="app" id="app">
@@ -173,6 +179,7 @@ button{font-family:inherit;color:inherit}
   <div class="menu">
     <button class="btn primary" id="btnPlay">あそぶ</button>
     <button class="btn" id="btnTitleSettings">せってい</button>
+    <a class="btn" href="../" style="display:flex;align-items:center;justify-content:center;text-decoration:none">メニューへもどる</a>
   </div>
 </section>
 
@@ -448,21 +455,23 @@ const Snd={ctx:null,bgmG:null,seG:null,step:0,next:0,lastKnit:0,
   osc(type,fr,t,d,p,dest,a){const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type=type;o.frequency.setValueAtTime(fr,t);this.env(g,t,p,d,a);o.connect(g);g.connect(dest);o.start(t);o.stop(t+d+.05);return o;},
   box(m,t,v,dest){const fr=this.f(m);this.osc('sine',fr,t,1.3,v,dest);this.osc('sine',fr*2.003,t,.7,v*.22,dest);this.osc('sine',fr*4.01,t,.25,v*.06,dest);},
   MEL:[72,0,76,79,0,79,81,79, 77,0,74,0,71,74,79,0, 76,0,72,76,0,81,79,76, 77,0,0,76,74,0,72,0, 72,76,79,84,0,83,81,79, 79,0,77,74,0,79,0,0, 81,0,79,76,72,0,76,0, 77,76,74,0,74,76,72,0],
-  ROOT:[48,43,45,41,48,43,45,41],BL:[0,0,12,0,7,0,12,7],
-  CH:[[60,64,67],[59,62,67],[57,60,64],[57,60,65],[60,64,67],[59,62,67],[57,60,64],[57,60,65]],
-  pluck(fr,t,d,v,type,cut){const c=this.ctx,o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();o.type=type;o.frequency.setValueAtTime(fr,t);lp.type='lowpass';lp.frequency.setValueAtTime(cut||1800,t);lp.frequency.exponentialRampToValueAtTime(380,t+d);this.env(g,t,v,d,.004);o.connect(lp);lp.connect(g);g.connect(this.bgmG);o.start(t);o.stop(t+d+.05);},
-  hit(t,d,v,type,fr,q,dest){const c=this.ctx,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=this.noise;f.type=type;f.frequency.value=fr;f.Q.value=q||.7;this.env(g,t,v,d,.002);s.connect(f);f.connect(g);g.connect(dest);s.start(t,Math.random()*.2);s.stop(t+d+.03);},
-  kick(t){const c=this.ctx,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(48,t+.12);this.env(g,t,.55,.2,.003);o.connect(g);g.connect(this.bgmG);o.start(t);o.stop(t+.24);},
-  tick(){const c=this.ctx;if(!c||c.state!=='running')return;const sd=60/116/2;if(this.next<c.currentTime)this.next=c.currentTime+.05;
+  ROOT:[48,43,45,41,48,43,45,43],BL:[0,12,0,12,7,12,0,12],
+  CH:[[64,67,72],[62,67,71],[64,69,72],[65,69,72],[64,67,72],[62,67,71],[64,69,72],[62,65,71]],
+  pw(d){this._pw=this._pw||{};if(!this._pw[d]){const n=40,re=new Float32Array(n),im=new Float32Array(n);for(let k=1;k<n;k++)re[k]=2*Math.sin(Math.PI*k*d)/(Math.PI*k);this._pw[d]=this.ctx.createPeriodicWave(re,im);}return this._pw[d];},
+  tone(fr,t,d,v,duty,type){const c=this.ctx,o=c.createOscillator(),g=c.createGain();if(duty)o.setPeriodicWave(this.pw(duty));else o.type=type;o.frequency.setValueAtTime(fr,t);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.linearRampToValueAtTime(v*.7,t+.07);g.gain.setValueAtTime(v*.7,t+d*.85);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(this.bgmG);o.start(t);o.stop(t+d+.02);},
+  hit(t,d,v,type,fr,q){const c=this.ctx,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=this.noise;f.type=type;f.frequency.value=fr;f.Q.value=q||.7;this.env(g,t,v,d,.002);s.connect(f);f.connect(g);g.connect(this.bgmG);s.start(t,Math.random()*.2);s.stop(t+d+.03);},
+  kick(t){const c=this.ctx,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(50,t+.1);this.env(g,t,.5,.16,.003);o.connect(g);g.connect(this.bgmG);o.start(t);o.stop(t+.2);},
+  third(m){const sc=[0,2,4,5,7,9,11],i=sc.indexOf(m%12);if(i<0)return 0;let j=i-2,o=Math.floor(m/12);if(j<0){j+=7;o--;}return o*12+sc[j];},
+  tick(){const c=this.ctx;if(!c||c.state!=='running')return;const sd=60/126/2;if(this.next<c.currentTime)this.next=c.currentTime+.05;
     while(this.next<c.currentTime+.18){const st=this.step,t=this.next;
       if(S.bgm>0){const bar=Math.floor(st/8),pos=st%8,ch=this.CH[bar],m=this.MEL[st];
-        if(m){const fr=this.f(m);this.pluck(fr,t,.26,.13,'square',2600);this.osc('triangle',fr,t,.3,.13,this.bgmG,.004);this.osc('sine',fr*2,t,.16,.035,this.bgmG,.003);}
-        this.pluck(this.f(this.ROOT[bar]-12+this.BL[pos]),t,.22,.3,'triangle',900);
-        if(pos%2===1)ch.forEach(n=>this.pluck(this.f(n),t,.13,.045,'square',2200));
-        if(pos===0||pos===4||(pos===5&&bar%2===1))this.kick(t);
-        if(pos===2||pos===6)[0,.011,.022].forEach((d,i)=>this.hit(t+d,i===2?.15:.03,.16,'bandpass',1500,.9,this.bgmG));
-        this.hit(t,.035,pos%2?.07:.035,'highpass',7500,.7,this.bgmG);
-        if(pos%2===1)this.hit(t+60/116/4,.025,.025,'highpass',8500,.7,this.bgmG);}
+        if(m){const len=this.MEL[(st+1)%64]===0?sd*1.85:sd*.9;this.tone(this.f(m),t,len,.1,.25);const h=this.third(m);if(h)this.tone(this.f(h),t,len,.045,.5);}
+        this.tone(this.f(this.ROOT[bar]-12+this.BL[pos]),t,sd*.8,.22,0,'triangle');
+        if(pos%2===1)ch.forEach(n=>this.tone(this.f(n),t,sd*.55,.03,.125));
+        if(pos===0||pos===4||(pos===7&&bar%2===1))this.kick(t);
+        else if(pos===2||pos===6)this.hit(t,.12,.15,'bandpass',1800,.8);
+        if(pos%2===1)this.hit(t,.03,.05,'highpass',8000,.7);}
       this.next+=sd;this.step=(st+1)%64;}},
   ok(){return this.ctx&&this.ctx.state==='running'&&S.se>0;},
   pick(){if(!this.ok())return;const c=this.ctx,t=c.currentTime+.005,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(520,t);o.frequency.exponentialRampToValueAtTime(920,t+.08);this.env(g,t,.35,.13,.005);o.connect(g);g.connect(this.seG);o.start(t);o.stop(t+.16);},
