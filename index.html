@@ -9,43 +9,79 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#F6EEDF;--ink:#4A3B32;--sub:#6B5646;--kraft:#EAD9BF;--stitch:#B99B73}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif}
-main{max-width:430px;margin:0 auto;padding:48px 22px 40px;display:flex;flex-direction:column;align-items:center}
-.disp{font-family:'Yusei Magic','Hiragino Maru Gothic ProN',sans-serif;font-weight:400}
-h1{margin:0;font-size:44px;line-height:1.15;text-align:center}
-.dash{margin:10px 0 30px;height:3px;width:140px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 10px,transparent 10px 16px)}
-.list{display:flex;flex-direction:column;gap:16px;width:100%}
-a.game{display:flex;align-items:center;gap:16px;padding:14px 18px 14px 14px;background:var(--kraft);border:2.5px solid var(--ink);border-radius:22px;box-shadow:0 4px 0 var(--ink);color:var(--ink);text-decoration:none;transition:transform .08s,box-shadow .08s}
-a.game:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-a.game:focus-visible{outline:3px solid #3E6FA8;outline-offset:3px}
-.ic{width:64px;height:64px;flex-shrink:0;border-radius:16px;background:var(--paper);border:2px dashed var(--stitch);display:flex;align-items:center;justify-content:center}
-.ic svg{width:48px;height:48px}
-.game b{display:block;font-size:24px;line-height:1.2}
-.game span{display:block;margin-top:2px;font-size:13px;font-weight:700;color:var(--sub);line-height:1.5}
-footer{margin-top:34px;font-size:12px;font-weight:700;color:var(--sub)}
+html,body{margin:0;background:#e6efd8;color:#5a4332;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
+.app{max-width:520px;margin:0 auto;min-height:100vh;background:#f3e2bf;display:flex;flex-direction:column}
+.disp{font-family:"Yusei Magic",sans-serif;font-weight:400}
+header{position:relative;display:flex;align-items:center;gap:8px;padding:10px 12px 18px;background:#7f9d79;color:#fffdf5}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 3px),#e6efd8 calc(20% - 3px) 20%)}
+.mon{flex:none;width:32px;height:32px;border-radius:50%;background:#fdf6e8;display:grid;place-items:center}
+header h1{margin:0;font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:18px;line-height:1.2}
+header h1 span{display:block;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:11px;color:#eef5e6}
+.counter{background:#f6e6c4;border-bottom:3px solid #c9a877;padding:12px 14px 14px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.tags{display:flex;gap:6px;justify-content:center}
+.tag{writing-mode:vertical-rl;font-family:"Yusei Magic",sans-serif;font-size:13px;padding:6px 3px;border-radius:4px;border:1.5px solid #8b6b4e;background:#fffaf0}
+.tag.hi{background:#e07a6e;color:#fff}
+main{padding:16px 14px 28px;display:flex;flex-direction:column;gap:14px}
+.label{display:flex;align-items:center;gap:8px}
+.label b{background:#fffcf4;border:2px solid #8b6b4e;border-radius:10px;padding:3px 12px;font-size:13px}
+.label i{flex:1;height:2px;background:#c9a877}
+a.game{position:relative;display:flex;align-items:center;gap:12px;padding:10px 12px;background:#fffcf4;border:2.5px solid #8b6b4e;border-radius:18px;box-shadow:0 4px 0 #d9bf95;text-decoration:none;color:#5a4332;min-height:76px}
+a.game:active{transform:translateY(3px);box-shadow:0 1px 0 #d9bf95}
+a.game:focus-visible{outline:3px solid #ffd35a;outline-offset:3px}
+.ic{width:56px;height:56px;flex-shrink:0;border-radius:14px;border:2px solid #c9a877;display:grid;place-items:center}
+.game b{display:block;font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:21px;line-height:1.2}
+.game span{display:block;font-size:12.5px;font-weight:700;color:#6b5242;line-height:1.5}
+.new{position:absolute;top:-10px;right:12px;background:#e07a6e;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 10px;border:2px solid #8b6b4e}
+.go{margin-left:auto;flex:none}
 </style>
 </head>
 <body>
-<main>
-  <h1 class="disp">ねこのゲームばこ</h1>
-  <div class="dash"></div>
-  <div class="list">
-    <a class="game" href="block/">
-      <div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#4A3B32" stroke-width="2.2" stroke-linejoin="round"><rect x="6" y="6" width="17" height="17" rx="4" fill="#E3A066"/><rect x="25" y="6" width="17" height="17" rx="4" fill="#9DA9B0"/><rect x="6" y="25" width="17" height="17" rx="4" fill="#A9BF8E"/><circle cx="11.5" cy="13" r="1.4" fill="#4A3B32" stroke="none"/><circle cx="17.5" cy="13" r="1.4" fill="#4A3B32" stroke="none"/></svg></div>
-      <div><b class="disp">ねこブロック</b><span>ブロックを置いて、たて・よこの列をそろえて消す</span></div>
-    </a>
-    <a class="game" href="ami/">
-      <div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M35 37 C40 41 44 39 45 44" fill="none" stroke="#B0496C" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="24" r="17" fill="#FF6F9F" stroke="#4A3B32" stroke-width="2.4"/><g fill="none" stroke="#B0496C" stroke-width="2" stroke-linecap="round"><path d="M10 18 Q24 12 38 20"/><path d="M8 26 Q24 18 40 28"/><path d="M12 34 Q24 26 36 35"/><path d="M17 10 Q13 24 22 40"/></g></svg></div>
-      <div><b class="disp">ねこあみ</b><span>毛糸玉をはこんで、ねこの絵を編みあげる</span></div>
-    </a>
-    <a class="game" href="sushi/">
-      <div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#4A3B32" stroke-width="2.2" stroke-linejoin="round"><ellipse cx="24" cy="34" rx="18" ry="6" fill="#FFFFFF"/><path d="M10 30 Q10 22 24 22 Q38 22 38 30 Z" fill="#FFF6E8"/><path d="M9 24 Q24 12 39 22 Q32 28 24 27 Q16 27 9 24 Z" fill="#FF8A5C"/><path d="M18 18 L20 22 M25 16 L26 21 M31 17 L31 22" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-      <div><b class="disp">にゃんこ回転寿司</b><span>ねこのお寿司屋さん</span></div>
-    </a>
+<div class="app">
+  <header>
+    <div class="mon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="#7f9d79"><ellipse cx="10" cy="13" rx="4.6" ry="3.8"/><circle cx="4.5" cy="8" r="1.9"/><circle cx="8" cy="4.8" r="1.9"/><circle cx="12" cy="4.8" r="1.9"/><circle cx="15.5" cy="8" r="1.9"/></svg></div>
+    <h1>ねこのゲームばこ<span>いらっしゃいませ</span></h1>
+  </header>
+  <div class="counter">
+    <div class="tags" aria-hidden="true"><div class="tag hi">ほどき</div><div class="tag">あみ</div><div class="tag">ブロック</div><div class="tag hi">お寿司</div><div class="tag">まねき</div><div class="tag">ごはん</div></div>
+    <svg width="170" height="112" viewBox="0 0 170 112" fill="none" stroke="#7a5a40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <ellipse cx="85" cy="104" rx="62" ry="7" fill="#e3cfa6" stroke="none"/>
+      <path d="M50 104 C46 78 60 66 85 66 C110 66 124 78 120 104 Z" fill="#fffaf0"/>
+      <path d="M72 72 L85 90 L98 72" fill="#7f9d79"/>
+      <path d="M42 50 L46 18 L66 34 Z" fill="#f3c48c"/><path d="M128 50 L124 18 L104 34 Z" fill="#f3c48c"/>
+      <path d="M48 28 L52 40 L59 36 Z" fill="#f2a3a0" stroke="none"/><path d="M122 28 L118 40 L111 36 Z" fill="#f2a3a0" stroke="none"/>
+      <ellipse cx="85" cy="52" rx="44" ry="32" fill="#f3c48c"/>
+      <path d="M76 22 L77 32 M85 20 L85 31 M94 22 L93 32" stroke="#d99a5b"/>
+      <path d="M62 52 Q68 46 74 52"/><path d="M96 52 Q102 46 108 52"/>
+      <circle cx="58" cy="62" r="5" fill="#f2a3a0" stroke="none" opacity=".75"/><circle cx="112" cy="62" r="5" fill="#f2a3a0" stroke="none" opacity=".75"/>
+      <path d="M81 60 L89 60 L85 64 Z" fill="#7a5a40"/><path d="M79 68 Q82 72 85 68 Q88 72 91 68"/>
+      <path d="M42 34 Q85 4 128 34" stroke="#ffffff" stroke-width="7"/><path d="M42 34 Q85 4 128 34" stroke="#7a5a40" stroke-width="1.6"/>
+    </svg>
   </div>
-  <footer>あそびたいゲームをえらんでね</footer>
-</main>
+  <main>
+    <div class="label"><b>あそぶゲーム</b><i></i></div>
+    <a class="game" href="hodoku/index.html">
+      <div class="ic" style="background:#eaf4fa"><svg width="40" height="44" viewBox="0 0 44 48" aria-hidden="true"><rect x="9" y="9" width="26" height="30" rx="3" fill="#3FA9F5" stroke="#7a5a40" stroke-width="2"/><path d="M10 18 H34 M10 27 H34" stroke="#fff" stroke-width="1.8" opacity=".6"/><ellipse cx="22" cy="41" rx="17" ry="5" fill="#e9c79a" stroke="#7a5a40" stroke-width="2"/><ellipse cx="22" cy="8" rx="17" ry="5" fill="#f3dcb4" stroke="#7a5a40" stroke-width="2"/></svg></div>
+      <div><b>ねこほどき</b><span>完成した編み絵を、糸巻きでくるくる ほどく</span></div>
+      <svg class="go" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8b6b4e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3 L11 8 L6 13"/></svg>
+      <div class="new">しんさく</div>
+    </a>
+    <a class="game" href="ami/index.html">
+      <div class="ic" style="background:#fcecea"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#FF6F9F" stroke="#7a5a40" stroke-width="2.4"/><g fill="none" stroke="#b0496c" stroke-width="2" stroke-linecap="round"><path d="M10 18 Q24 12 38 20"/><path d="M8 26 Q24 18 40 28"/><path d="M12 34 Q24 26 36 35"/></g></svg></div>
+      <div><b>ねこあみ</b><span>毛糸玉をはこんで、ねこの絵を編みあげる</span></div>
+      <svg class="go" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8b6b4e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3 L11 8 L6 13"/></svg>
+    </a>
+    <a class="game" href="block/index.html">
+      <div class="ic" style="background:#fbf0de"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" stroke="#7a5a40" stroke-width="2"><rect x="4" y="4" width="15" height="15" rx="4" fill="#f3c48c"/><rect x="21" y="4" width="15" height="15" rx="4" fill="#9DA9B0"/><rect x="4" y="21" width="15" height="15" rx="4" fill="#A9BF8E"/></svg></div>
+      <div><b>ねこブロック</b><span>ブロックを置いて、たて・よこをそろえて消す</span></div>
+      <svg class="go" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8b6b4e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3 L11 8 L6 13"/></svg>
+    </a>
+    <a class="game" href="sushi/index.html">
+      <div class="ic" style="background:#eef5e6"><svg width="44" height="40" viewBox="0 0 48 44" aria-hidden="true" stroke="#7a5a40" stroke-width="2" stroke-linejoin="round"><ellipse cx="24" cy="32" rx="18" ry="6" fill="#fff"/><path d="M10 28 Q10 20 24 20 Q38 20 38 28 Z" fill="#fff6e8"/><path d="M9 22 Q24 10 39 20 Q32 26 24 25 Q16 25 9 22 Z" fill="#ff8a5c"/></svg></div>
+      <div><b>にゃんこ回転寿司</b><span>お皿を流して、ねこのお客さんに食べてもらう</span></div>
+      <svg class="go" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8b6b4e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3 L11 8 L6 13"/></svg>
+    </a>
+  </main>
+</div>
 </body>
 </html>

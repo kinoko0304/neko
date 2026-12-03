@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#F6EEDF; --ink:#4A3B32; --sub:#6B5646; --kraft:#EAD9BF; --kraft2:#EADBC2;
+  --paper:#F6EEDF; --ink:#7a5a40; --sub:#6B5646; --kraft:#EAD9BF; --kraft2:#EADBC2;
   --board:#D9BF98; --stitch:#B99B73; --accent:#B85A2E; --outer:#E9DCC6; --empty:#EADBC2;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
@@ -146,7 +146,7 @@ button{font-family:inherit; color:inherit}
 .pm{width:44px; height:44px; flex-shrink:0; border-radius:50%; background:var(--paper); border:2px solid var(--ink); font-size:22px; font-weight:700; padding:0; cursor:pointer}
 .segs{flex:1; display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:3px}
 .seg{height:28px; padding:0; border-radius:7px; border:2px solid var(--ink); background:var(--paper); cursor:pointer}
-.seg.on{background:#E3A066}
+.seg.on{background:#f3c48c}
 .divider{height:0; border-top:2px dashed var(--stitch)}
 .stitle{font-size:16px; font-weight:700; padding-left:4px}
 .opt{display:flex; align-items:center; gap:10px; padding:12px 12px 12px 14px; border-radius:18px; background:var(--kraft); border:2px solid var(--ink)}
@@ -160,6 +160,43 @@ button{font-family:inherit; color:inherit}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition:none !important}
 }
+
+/* ===== 回転寿司風 ===== */
+:root{--paper:#f3e2bf;--ink:#5a4332;--sub:#6b5242;--kraft:#fffcf4;--kraft2:#fffaf0;--board:#fbf2de;--stitch:#c9a877;--accent:#e07a6e;--outer:#e6efd8;--empty:#f0e2c4}
+.app{background:#f3e2bf}
+.noren{position:relative;display:flex;align-items:center;gap:6px;padding:8px 10px 17px;background:#7f9d79;color:#fffdf5;flex-shrink:0}
+.noren.abs{position:absolute;top:0;left:0;right:0;z-index:2}
+.noren::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 3px),#f3e2bf calc(20% - 3px) 20%)}
+.mon{flex:none;width:30px;height:30px;border-radius:50%;background:#fdf6e8;display:grid;place-items:center}
+.noren h1{font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:17px;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2;color:#fffdf5}
+.noren h1 span{display:block;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:11px;color:#eef5e6}
+.hb{font-size:12.5px;font-weight:700;color:#fffdf5;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 10px;min-height:34px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.chips{display:flex;align-items:center;gap:8px;padding:8px 14px 0;background:#f6e6c4}
+.chip{background:#fffcf4;border:2px solid #8b6b4e;border-radius:10px;padding:1px 12px;text-align:center;line-height:1.2}
+.chip small{display:block;font-size:10px;font-weight:700}.chip b{font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:19px}
+.hb2{margin-left:auto;font-weight:700;font-size:12.5px;border:2px solid #8b6b4e;border-radius:999px;background:#fffcf4;min-height:36px;padding:0 12px;box-shadow:0 3px 0 #d9bf95;cursor:pointer}
+.catzone{background:#f6e6c4}
+.boardwrap{background:#f6e6c4;padding-bottom:16px;border-bottom:3px solid #c9a877}
+.board{border:2.5px solid #8b6b4e;box-shadow:0 0 0 7px #d9a86c,0 0 0 9.5px #8b6b4e,0 7px 0 9px #c9a877;border-radius:12px}
+.cell{box-shadow:inset 0 2px 0 rgba(122,90,64,.12)}
+.bubble,.bubble::after{background:#fffcf4;border-color:#8b6b4e}
+.tray{background:#dcc39c;border:2.5px solid #8b6b4e;border-radius:18px;box-shadow:0 4px 0 #c9a877}
+.tray-in{border:0;gap:8px;padding:2px}
+.slot{background:#fffaf0;border:2.5px solid #8b6b4e;border-radius:14px;box-shadow:0 3px 0 #d9bf95}
+.btn{border-color:#8b6b4e;background:#fffcf4;box-shadow:0 4px 0 #d9bf95;color:#5a4332}
+.btn.primary{background:#e07a6e;border:3px solid #ffd35a;box-shadow:0 4px 0 #b9584d;color:#fff}
+#title{padding-top:clamp(84px,13vh,120px)!important}
+.noren h1{font-size:17px!important;margin:0!important;color:#fffdf5!important}
+#title h1.disp{font-size:46px}
+#title h1.disp,#result h1{color:#e07a6e}
+.howto,.card,.panel,.opt{border-color:#8b6b4e}
+.card{background:#f6e6c4}.card-in{background:#fffcf4;border:2px solid #c9a877}
+.sheet{background:#fffcf4;border-color:#8b6b4e;box-shadow:0 5px 0 #d9bf95}.sheet h2{color:#e07a6e}
+.overlay{background:rgba(70,60,40,.42)}
+.round{background:#fffcf4;border-color:#8b6b4e}
+.seg.on{background:#e07a6e}
+#settings{background:#f3e2bf}
+.panel{background:#f6e6c4}
 </style>
 <script>
 {const list=[],AC=window.AudioContext||window.webkitAudioContext;
@@ -173,31 +210,32 @@ const unlock=()=>list.forEach(c=>{if(c.state!=='running'){c.resume().catch(()=>{
 
   <!-- ================= TITLE ================= -->
   <section class="screen on" id="title" aria-label="タイトル">
+    <header class="noren abs"><div class="mon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="#7f9d79"><ellipse cx="10" cy="13" rx="4.6" ry="3.8"/><circle cx="4.5" cy="8" r="1.9"/><circle cx="8" cy="4.8" r="1.9"/><circle cx="12" cy="4.8" r="1.9"/><circle cx="15.5" cy="8" r="1.9"/></svg></div><h1>ねこブロック<span>いらっしゃいませ</span></h1><a class="hb" href="../index.html">メニュー</a></header>
     <div class="tag">そろえて、きえる。</div>
     <h1 class="disp">ねこブロック</h1>
     <div class="dash"></div>
     <div class="hero">
-      <svg width="172" height="176" viewBox="0 0 172 176" fill="none" stroke="#4A3B32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg width="172" height="176" viewBox="0 0 172 176" fill="none" stroke="#7a5a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M128 150 C162 150 168 112 150 100 C140 94 132 104 140 110" stroke-width="12"/>
-        <path d="M128 150 C162 150 168 112 150 100 C140 94 132 104 140 110" stroke-width="7" stroke="#E3A066"/>
-        <path d="M40 174 C34 128 52 96 86 96 C120 96 138 128 132 174 Z" fill="#E3A066"/>
+        <path d="M128 150 C162 150 168 112 150 100 C140 94 132 104 140 110" stroke-width="7" stroke="#f3c48c"/>
+        <path d="M40 174 C34 128 52 96 86 96 C120 96 138 128 132 174 Z" fill="#f3c48c"/>
         <path d="M70 120 C76 140 96 140 102 120 C100 150 72 150 70 120 Z" fill="#F6E3C6" stroke="none"/>
-        <path d="M44 62 L50 14 L76 40 Z" fill="#E3A066"/>
-        <path d="M128 62 L122 14 L96 40 Z" fill="#E3A066"/>
+        <path d="M44 62 L50 14 L76 40 Z" fill="#f3c48c"/>
+        <path d="M128 62 L122 14 L96 40 Z" fill="#f3c48c"/>
         <path d="M52 26 L56 44 L66 38 Z" fill="#E9A9A0" stroke="none"/>
         <path d="M120 26 L116 44 L106 38 Z" fill="#E9A9A0" stroke="none"/>
-        <ellipse cx="86" cy="66" rx="48" ry="38" fill="#E3A066"/>
+        <ellipse cx="86" cy="66" rx="48" ry="38" fill="#f3c48c"/>
         <path d="M78 32 L78 42 M86 30 L86 42 M94 32 L94 42" stroke="#B86F38"/>
-        <circle cx="68" cy="66" r="4.5" fill="#4A3B32" stroke="none"/>
-        <circle cx="104" cy="66" r="4.5" fill="#4A3B32" stroke="none"/>
+        <circle cx="68" cy="66" r="4.5" fill="#7a5a40" stroke="none"/>
+        <circle cx="104" cy="66" r="4.5" fill="#7a5a40" stroke="none"/>
         <circle cx="58" cy="78" r="6" fill="#EFA59A" stroke="none" opacity="0.7"/>
         <circle cx="114" cy="78" r="6" fill="#EFA59A" stroke="none" opacity="0.7"/>
-        <path d="M82 76 L90 76 L86 81 Z" fill="#4A3B32"/>
+        <path d="M82 76 L90 76 L86 81 Z" fill="#7a5a40"/>
         <path d="M79 85 Q82 89 86 85 Q90 89 93 85"/>
         <path d="M44 74 L24 70 M44 80 L25 83"/>
         <path d="M128 74 L148 70 M128 80 L147 83"/>
-        <ellipse cx="68" cy="170" rx="14" ry="8" fill="#E3A066"/>
-        <ellipse cx="104" cy="170" rx="14" ry="8" fill="#E3A066"/>
+        <ellipse cx="68" cy="170" rx="14" ry="8" fill="#f3c48c"/>
+        <ellipse cx="104" cy="170" rx="14" ry="8" fill="#f3c48c"/>
       </svg>
       <div class="stack" id="heroStack"></div>
     </div>
@@ -205,43 +243,39 @@ const unlock=()=>list.forEach(c=>{if(c.state!=='running'){c.resume().catch(()=>{
     <div class="menu">
       <button class="btn primary" id="btnPlay">あそぶ</button>
       <button class="btn" id="btnTitleSettings">せってい</button>
-      <a class="btn" href="../" style="display:flex;align-items:center;justify-content:center;text-decoration:none">メニューへもどる</a>
+      <a class="btn" href="../index.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none">メニューへもどる</a>
       <div class="bestline" id="titleBest">ベストスコア　0</div>
     </div>
   </section>
 
   <!-- ================= GAME ================= -->
   <section class="screen" id="game" aria-label="ゲーム">
-    <div class="hud">
-      <button class="round" id="btnPause" aria-label="一時停止">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#4A3B32" stroke-width="3" stroke-linecap="round"><line x1="6" y1="3" x2="6" y2="15"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-      </button>
-      <div class="score" aria-live="polite"><small>スコア</small><b class="disp" id="score">0</b></div>
-      <div class="pill" aria-label="ベストスコア">
-        <svg width="22" height="14" viewBox="0 0 22 14" fill="#9DA9B0" stroke="#4A3B32" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 7 C6 1 13 1 16 7 C13 13 6 13 2 7 Z"/><path d="M16 7 L21 3 L21 11 Z"/><circle cx="6.5" cy="6" r="0.9" fill="#4A3B32" stroke="none"/></svg>
-        <span id="best">0</span>
-      </div>
+    <header class="noren"><div class="mon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="#7f9d79"><ellipse cx="10" cy="13" rx="4.6" ry="3.8"/><circle cx="4.5" cy="8" r="1.9"/><circle cx="8" cy="4.8" r="1.9"/><circle cx="12" cy="4.8" r="1.9"/><circle cx="15.5" cy="8" r="1.9"/></svg></div><h1>ねこブロック<span>そろえて、きえる</span></h1><a class="hb" href="../index.html">メニュー</a><button class="hb" id="hdSet">音量</button><button class="hb" id="hdRetry">やり直す</button></header>
+    <div class="chips">
+      <div class="chip" aria-live="polite"><small>スコア</small><b id="score">0</b></div>
+      <div class="chip"><small>ベスト</small><b id="best">0</b></div>
+      <button class="hb2" id="btnPause">ひとやすみ</button>
     </div>
     <div class="catzone">
       <div class="bubble" id="bubble">いっしょに そろえるニャ</div>
       <button class="gcat" id="gcat" aria-label="ねこをなでる">
-        <svg width="130" height="96" viewBox="0 0 130 96" fill="none" stroke="#4A3B32" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M28 44 L36 8 L58 30 Z" fill="#E3A066"/>
-          <path d="M102 44 L94 8 L72 30 Z" fill="#E3A066"/>
+        <svg width="130" height="96" viewBox="0 0 130 96" fill="none" stroke="#7a5a40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M28 44 L36 8 L58 30 Z" fill="#f3c48c"/>
+          <path d="M102 44 L94 8 L72 30 Z" fill="#f3c48c"/>
           <path d="M36 18 L40 32 L48 28 Z" fill="#E9A9A0" stroke="none"/>
           <path d="M94 18 L90 32 L82 28 Z" fill="#E9A9A0" stroke="none"/>
-          <ellipse cx="65" cy="54" rx="43" ry="32" fill="#E3A066"/>
+          <ellipse cx="65" cy="54" rx="43" ry="32" fill="#f3c48c"/>
           <path d="M58 26 L58 34 M65 24 L65 34 M72 26 L72 34" stroke="#B86F38"/>
-          <g class="open"><circle cx="49" cy="52" r="4" fill="#4A3B32" stroke="none"/><circle cx="81" cy="52" r="4" fill="#4A3B32" stroke="none"/></g>
+          <g class="open"><circle cx="49" cy="52" r="4" fill="#7a5a40" stroke="none"/><circle cx="81" cy="52" r="4" fill="#7a5a40" stroke="none"/></g>
           <g class="happy"><path d="M43 54 Q49 47 55 54"/><path d="M75 54 Q81 47 87 54"/></g>
           <circle cx="42" cy="63" r="5" fill="#EFA59A" stroke="none" opacity="0.7"/>
           <circle cx="88" cy="63" r="5" fill="#EFA59A" stroke="none" opacity="0.7"/>
-          <path d="M62 60 L68 60 L65 64 Z" fill="#4A3B32"/>
+          <path d="M62 60 L68 60 L65 64 Z" fill="#7a5a40"/>
           <path d="M59 67 Q62 71 65 67 Q68 71 71 67"/>
           <path d="M30 60 L14 57 M30 65 L15 67"/>
           <path d="M100 60 L116 57 M100 65 L115 67"/>
-          <ellipse cx="44" cy="86" rx="13" ry="8" fill="#E3A066"/>
-          <ellipse cx="86" cy="86" rx="13" ry="8" fill="#E3A066"/>
+          <ellipse cx="44" cy="86" rx="13" ry="8" fill="#f3c48c"/>
+          <ellipse cx="86" cy="86" rx="13" ry="8" fill="#f3c48c"/>
           <path d="M40 84 L40 89 M48 84 L48 89 M82 84 L82 89 M90 84 L90 89" stroke-width="1.8"/>
         </svg>
       </button>
@@ -267,7 +301,7 @@ const unlock=()=>list.forEach(c=>{if(c.state!=='running'){c.resume().catch(()=>{
     <div class="lead">もう おけるばしょが ないみたい</div>
     <div class="sleep">
       <div class="z disp">Zzz</div>
-      <svg width="240" height="130" viewBox="0 0 240 130" fill="none" stroke="#4A3B32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg width="240" height="130" viewBox="0 0 240 130" fill="none" stroke="#7a5a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <ellipse cx="120" cy="110" rx="112" ry="18" fill="#C9CFAE"/>
         <path d="M8 110 C30 128 210 128 232 110" stroke-dasharray="6 6" stroke="#7E8F5C" stroke-width="2"/>
         <path d="M44 104 C40 60 80 40 124 42 C172 44 200 70 194 104 Z" fill="#9DA9B0"/>
@@ -279,7 +313,7 @@ const unlock=()=>list.forEach(c=>{if(c.state!=='running'){c.resume().catch(()=>{
         <ellipse cx="74" cy="86" rx="34" ry="24" fill="#9DA9B0"/>
         <path d="M58 86 Q63 90 68 86"/>
         <path d="M80 86 Q85 90 90 86"/>
-        <path d="M71 94 L77 94 L74 97 Z" fill="#4A3B32"/>
+        <path d="M71 94 L77 94 L74 97 Z" fill="#7a5a40"/>
         <circle cx="52" cy="94" r="4.5" fill="#EFA59A" stroke="none" opacity="0.7"/>
         <circle cx="96" cy="94" r="4.5" fill="#EFA59A" stroke="none" opacity="0.7"/>
       </svg>
@@ -303,7 +337,7 @@ const unlock=()=>list.forEach(c=>{if(c.state!=='running'){c.resume().catch(()=>{
   <section id="settings" aria-label="せってい">
     <div class="shead">
       <button class="round" id="btnSetBack" aria-label="もどる">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#4A3B32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 L6 10 L12 16"/></svg>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#7a5a40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 L6 10 L12 16"/></svg>
       </button>
       <h1 class="disp">せってい</h1>
     </div>
@@ -330,24 +364,24 @@ const unlock=()=>list.forEach(c=>{if(c.state!=='running'){c.resume().catch(()=>{
       <div class="stitle">ブロックを置いたときの音</div>
       <div class="opt" data-sound="kachi">
         <button class="pick">
-          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#4A3B32" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 L20 10 L32 16 L32 28 L20 34 L8 28 Z" fill="#E3A066"/><path d="M8 16 L20 22 L32 16 M20 22 L20 34"/></svg>
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#7a5a40" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 L20 10 L32 16 L32 28 L20 34 L8 28 Z" fill="#f3c48c"/><path d="M8 16 L20 22 L32 16 M20 22 L20 34"/></svg>
           <span><span class="nm disp">カチッ</span><span class="ds">木のつみきの音</span></span>
         </button>
-        <button class="play" aria-label="カチッをためしに聞く"><svg width="18" height="18" viewBox="0 0 18 18" fill="#4A3B32"><path d="M5 3 L15 9 L5 15 Z"/></svg></button>
+        <button class="play" aria-label="カチッをためしに聞く"><svg width="18" height="18" viewBox="0 0 18 18" fill="#7a5a40"><path d="M5 3 L15 9 L5 15 Z"/></svg></button>
       </div>
       <div class="opt" data-sound="poyon">
         <button class="pick">
-          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#4A3B32" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M6 26 C6 14 14 10 20 10 C26 10 34 14 34 26 C34 32 6 32 6 26 Z" fill="#E4A9A2"/><path d="M12 6 Q14 3 16 6 M24 6 Q26 3 28 6" stroke-linecap="round"/></svg>
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#7a5a40" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M6 26 C6 14 14 10 20 10 C26 10 34 14 34 26 C34 32 6 32 6 26 Z" fill="#E4A9A2"/><path d="M12 6 Q14 3 16 6 M24 6 Q26 3 28 6" stroke-linecap="round"/></svg>
           <span><span class="nm disp">ポヨン</span><span class="ds">やわらかクッションの音</span></span>
         </button>
-        <button class="play" aria-label="ポヨンをためしに聞く"><svg width="18" height="18" viewBox="0 0 18 18" fill="#4A3B32"><path d="M5 3 L15 9 L5 15 Z"/></svg></button>
+        <button class="play" aria-label="ポヨンをためしに聞く"><svg width="18" height="18" viewBox="0 0 18 18" fill="#7a5a40"><path d="M5 3 L15 9 L5 15 Z"/></svg></button>
       </div>
       <div class="opt" data-sound="chirin">
         <button class="pick">
-          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#4A3B32" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="22" r="12" fill="#EBCB97"/><path d="M9 20 L31 20"/><circle cx="20" cy="27" r="2.5" fill="#4A3B32"/><path d="M20 29.5 L20 33"/><path d="M17 10 Q20 6 23 10"/></svg>
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#7a5a40" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="22" r="12" fill="#EBCB97"/><path d="M9 20 L31 20"/><circle cx="20" cy="27" r="2.5" fill="#7a5a40"/><path d="M20 29.5 L20 33"/><path d="M17 10 Q20 6 23 10"/></svg>
           <span><span class="nm disp">チリン</span><span class="ds">くびわの鈴の音</span></span>
         </button>
-        <button class="play" aria-label="チリンをためしに聞く"><svg width="18" height="18" viewBox="0 0 18 18" fill="#4A3B32"><path d="M5 3 L15 9 L5 15 Z"/></svg></button>
+        <button class="play" aria-label="チリンをためしに聞く"><svg width="18" height="18" viewBox="0 0 18 18" fill="#7a5a40"><path d="M5 3 L15 9 L5 15 Z"/></svg></button>
       </div>
     </div>
     <div class="grow"></div>
@@ -363,12 +397,12 @@ const unlock=()=>list.forEach(c=>{if(c.state!=='running'){c.resume().catch(()=>{
 
 /* ================= data ================= */
 const COLORS = [
-  {c:'#E3A066', e:'#4A3B32', p:'repeating-linear-gradient(100deg, rgba(150,80,30,0.22) 0 3px, transparent 3px 9px)'},
-  {c:'#9DA9B0', e:'#4A3B32', p:'repeating-linear-gradient(100deg, rgba(55,65,75,0.22) 0 3px, transparent 3px 9px)'},
-  {c:'#EBCB97', e:'#4A3B32', p:'radial-gradient(circle at 20% 22%, rgba(214,128,66,0.45) 0 24%, transparent 25%), radial-gradient(circle at 82% 80%, rgba(80,65,55,0.32) 0 22%, transparent 23%)'},
+  {c:'#f3c48c', e:'#7a5a40', p:'repeating-linear-gradient(100deg, rgba(150,80,30,0.22) 0 3px, transparent 3px 9px)'},
+  {c:'#9DA9B0', e:'#7a5a40', p:'repeating-linear-gradient(100deg, rgba(55,65,75,0.22) 0 3px, transparent 3px 9px)'},
+  {c:'#EBCB97', e:'#7a5a40', p:'radial-gradient(circle at 20% 22%, rgba(214,128,66,0.45) 0 24%, transparent 25%), radial-gradient(circle at 82% 80%, rgba(80,65,55,0.32) 0 22%, transparent 23%)'},
   {c:'#5E524B', e:'#F3E6CF', p:'radial-gradient(ellipse at 50% 115%, rgba(243,230,207,0.30) 0 38%, transparent 39%)'},
-  {c:'#E4A9A2', e:'#4A3B32', p:'radial-gradient(circle at 80% 20%, rgba(170,80,80,0.28) 0 9%, transparent 10%), radial-gradient(circle at 18% 82%, rgba(170,80,80,0.28) 0 9%, transparent 10%)'},
-  {c:'#A9BF8E', e:'#4A3B32', p:'radial-gradient(circle at 24% 24%, rgba(85,105,65,0.26) 0 14%, transparent 15%), radial-gradient(circle at 76% 72%, rgba(85,105,65,0.26) 0 16%, transparent 17%)'}
+  {c:'#E4A9A2', e:'#7a5a40', p:'radial-gradient(circle at 80% 20%, rgba(170,80,80,0.28) 0 9%, transparent 10%), radial-gradient(circle at 18% 82%, rgba(170,80,80,0.28) 0 9%, transparent 10%)'},
+  {c:'#A9BF8E', e:'#7a5a40', p:'radial-gradient(circle at 24% 24%, rgba(85,105,65,0.26) 0 14%, transparent 15%), radial-gradient(circle at 76% 72%, rgba(85,105,65,0.26) 0 16%, transparent 17%)'}
 ];
 const SHAPE_DEFS = [
   ['#',2], ['##',3], ['#|#',3], ['###',3], ['#|#|#',3],
@@ -750,7 +784,7 @@ function layout(){
   const r = app.getBoundingClientRect();
   const W = r.width, H = r.height;
   const th = Math.round(Math.max(128, Math.min(180, H * 0.2)));
-  const avail = H - 66 - 78 - th - 16 - 22 - 10;
+  const avail = H - 112 - 78 - th - 16 - 22 - 10;
   let bs = Math.floor(Math.min(W - 40, avail, 440));
   bs = Math.max(bs, 230);
   const bp = Math.round(bs * 0.028), bg = Math.max(2, Math.round(bs * 0.011));
@@ -993,6 +1027,8 @@ gcat.addEventListener('click', () => {
 });
 document.querySelector('.hero svg').addEventListener('click', () => { Snd.init(); setTimeout(() => Snd.nya('normal'), 30); });
 
+$('hdSet').addEventListener('click', () => { Snd.tap(); openSettings(); });
+$('hdRetry').addEventListener('click', () => { Snd.tap(); $('pause').classList.remove('on'); startGame(); });
 show('title');
 })();
 </script>
